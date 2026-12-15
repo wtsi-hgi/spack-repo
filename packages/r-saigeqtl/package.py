@@ -60,15 +60,6 @@ class RSaigeqtl(RPackage):
         depends_on("r-rcppeigen")
 
 
-
-    entry_points = (
-        "step1_fitNULLGLMM_qtl.R",
-        "step2_tests_qtl.R",
-        "step2b_QC_qtl.R",
-        "step3_gene_pvalue_qtl.R",
-        "makeGroupFile.R",
-    )
-
     def patch(self):
         spec = self.spec
         src = self.stage.source_path
@@ -103,6 +94,14 @@ class RSaigeqtl(RPackage):
             mkv,
         )
 
+
+    entry_points = (
+        "step1_fitNULLGLMM_qtl.R",
+        "step2_tests_qtl.R",
+        "step2b_QC_qtl.R",
+        "step3_gene_pvalue_qtl.R",
+        "makeGroupFile.R",
+    )
 
     @run_after("install")
     def install_entry_points(self):
