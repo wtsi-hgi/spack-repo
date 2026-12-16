@@ -24,9 +24,6 @@ class CellsnpLite(AutotoolsPackage):
     depends_on("openssl")
     depends_on("libdeflate", when="^htslib+libdeflate")
 
-    def url_for_version(self, version):
-        return f"https://github.com/single-cell-genetics/cellsnp-lite/archive/refs/tags/v{version}.tar.gz"
-
     def configure_args(self):
         return [f"--with-htslib={self.spec['htslib'].prefix}"]
 
