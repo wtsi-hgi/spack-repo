@@ -3,8 +3,6 @@
 #
 # SPDX-License-Identifier: (Apache-2.0 OR MIT)
 
-import os
-
 from spack.package import *
 
 
@@ -17,21 +15,11 @@ class RSaigeqtl(RPackage):
 
     version("1.0.0", branch="main")
 
+    depends_on("gmake", type="build")
 
-    resource(
-        name="savvy",
-        url="https://github.com/statgen/savvy/archive/5d0cd9da476223e2bbe1c85d02601fbe148aadbb.tar.gz",
-        sha256="fed36eb4c3b2f3274b23c6c13db633cf37d3f2044de5187658f7920c2c7266b8",
-        placement="savvy",
-    )
-    resource(
-        name="shrinkwrap",
-        url="https://github.com/jonathonl/shrinkwrap/archive/refs/tags/v1.2.0.tar.gz",
-        sha256="aa15583079c3dfccb118cf36fae9bc6353920b99d0204a9e349dad027b531286",
-        placement="shrinkwrap",
-    )
-
-    depends_on("gmake", type="build")  
+    # Header-only C++ libraries used by the package's VCF reader
+    depends_on("savvy", type=("build", "link"))
+    depends_on("shrinkwrap", type=("build", "link"))
 
     depends_on("zlib-api")
     depends_on("zstd")
@@ -62,12 +50,11 @@ class RSaigeqtl(RPackage):
 
     def patch(self):
         spec = self.spec
-        src = self.stage.source_path
         includes = " ".join(
             "-I" + str(p)
             for p in (
-                join_path(src, "savvy", "include"),
-                join_path(src, "shrinkwrap", "include"),
+                spec["savvy"].prefix.include,
+                spec["shrinkwrap"].prefix.include,
                 spec["zlib-api"].prefix.include,
                 spec["zstd"].prefix.include,
                 spec["superlu"].prefix.include,
